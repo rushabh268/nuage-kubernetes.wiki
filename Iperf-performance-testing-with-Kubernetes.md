@@ -1,15 +1,15 @@
 Start the server Pod:
 
-kubectl run iperf-server-3 --image=networkstatic/iperf3 --restart=Never --port=5001 -- -s
+```kubectl run iperf-server-3 --image=networkstatic/iperf3 --restart=Never --port=5001 -- -s```
 
 Start the Client Pod:
 
-kubectl run iperf-client --image=networkstatic/iperf3 --restart=Never -- -c 70.70.0.128 -P 15
+```kubectl run iperf-client --image=networkstatic/iperf3 --restart=Never -- -c 70.70.0.128 -P 15```
 
 Where 70.70.0.128 is the Server pod IP 
 
 Get the results:   kubectl logs po/iperf-client
-Connecting to host 70.70.0.128, port 5201
+```Connecting to host 70.70.0.128, port 5201
 [  4] local 70.70.0.104 port 41494 connected to 70.70.0.128 port 5201
 [  6] local 70.70.0.104 port 41496 connected to 70.70.0.128 port 5201
 [  8] local 70.70.0.104 port 41498 connected to 70.70.0.128 port 5201
@@ -230,15 +230,19 @@ Connecting to host 70.70.0.128, port 5201
 [SUM]   0.00-10.00  sec  10.2 GBytes  8.75 Gbits/sec  3462             sender
 [SUM]   0.00-10.00  sec  10.1 GBytes  8.68 Gbits/sec                  receiver
 iperf Done.
-
+```
 
 
 Start multiple servers and clients:
+
+```
 kubectl run iperf-server --image=networkstatic/iperf3 --restart=Never --port=5001 -- -s; kubectl run iperf-server-2 --image=networkstatic/iperf3 --restart=Never --port=5001 -- -s; kubectl run iperf-server-3 --image=networkstatic/iperf3 --restart=Never --port=5001 -- -s
+```
 
-
+```
 kubectl run iperf-client --image=networkstatic/iperf3 --restart=Never -- -c 70.70.0.156 -P 12; kubectl run iperf-client-2 --image=networkstatic/iperf3 --restart=Never -- -c 70.70.0.87 -P 12; kubectl run iperf-client-3 --image=networkstatic/iperf3 --restart=Never -- -c 70.70.0.128 -P 12
+```
 
-
-kubectl logs po/iperf-client; kubectl logs po/iperf-client-2; kubectl logs po/iperf-client-3
-
+```
+kubectl logs po/iperf-client; kubectl logs po/iperf-client-2; kubectl logs po/iperf-client-3```
+```
