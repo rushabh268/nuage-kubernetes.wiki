@@ -246,3 +246,14 @@ kubectl run iperf-client --image=networkstatic/iperf3 --restart=Never -- -c 70.7
 ```
 kubectl logs po/iperf-client; kubectl logs po/iperf-client-2; kubectl logs po/iperf-client-3```
 ```
+
+Performance tuning parameters:
+
+```
+ethtool -N <uplink port> rx-flow-hash udp4 sdfn
+ 
+echo ffffffff > /sys/class/net/<uplink port>/queues/rx-$i/rps_cpus
+
+ifconfig <container vport> txqueuelen 10000
+
+```
