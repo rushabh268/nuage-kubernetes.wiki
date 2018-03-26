@@ -4,6 +4,131 @@ Create a admin_azure user for the node on which az cli will be installed. Add it
 Copy the id_rsa from the node which was used to create all the azure VMs as they only have access via ssh keys, to the haproxy VM from which ansible is to be run.
 
 ```
+[root@ovs-10 ~]# userdel admin_azure
+[root@ovs-10 ~]# useradd -d admin_azure -p tigris -G wheel
+useradd: invalid home directory 'admin_azure'
+[root@ovs-10 ~]# useradd admin_azure -p tigris -G wheel
+useradd: cannot create directory /home/admin_azure
+[root@ovs-10 ~]# ls -la /home/
+total 8
+drwxr-xr-x.  3 root root    0 Mar 23 13:28 .
+dr-xr-xr-x. 18 root root  241 Mar 23 13:01 ..
+drwxr-xr-x. 12 2094  500 8192 Mar 23 12:57 mvdcdev44
+[root@ovs-10 ~]# 
+[root@ovs-10 ~]# 
+[root@ovs-10 ~]# userdel admin_azure
+[root@ovs-10 ~]# 
+[root@ovs-10 ~]# 
+[root@ovs-10 ~]# 
+[root@ovs-10 ~]# useradd -d /mvdcdev44/ admin_azure -p tigris -G wheel
+useradd: warning: the home directory already exists.
+Not copying any file from skel directory into it.
+Creating mailbox file: File exists
+[root@ovs-10 ~]# su - admin_azure
+-bash-4.2$ az
+
+Welcome to Azure CLI!
+---------------------
+Use `az -h` to see available commands or go to https://aka.ms/cli.
+
+Telemetry
+---------
+The Azure CLI collects usage data in order to improve your experience.
+The data is anonymous and does not include commandline argument values.
+The data is collected by Microsoft.
+
+You can change your telemetry settings with `az configure`.
+
+
+     /\
+    /  \    _____   _ _  ___ _
+   / /\ \  |_  / | | | \'__/ _\
+  / ____ \  / /| |_| | | |  __/
+ /_/    \_\/___|\__,_|_|  \___|
+
+
+Welcome to the cool new Azure CLI!
+
+Here are the base commands:
+
+    account          : Manage Azure subscription information.
+    acr              : Manage Azure Container Registries.
+    acs              : Manage Azure Container Services.
+    ad               : Manage Azure Active Directory Graph entities needed for Role Based Access
+                       Control.
+    advisor          : Manage Azure Advisor.
+    aks              : Manage Azure Kubernetes Services.
+    appservice       : Manage App Service plans.
+    backup           : Commands to manage Azure Backups.
+    batch            : Manage Azure Batch.
+    batchai          : Batch AI.
+    billing          : Manage Azure Billing.
+    cdn              : Manage Azure Content Delivery Networks (CDNs).
+    cloud            : Manage registered Azure clouds.
+    cognitiveservices: Manage Azure Cognitive Services accounts.
+    configure        : Display and manage the Azure CLI 2.0 configuration. This command is
+                       interactive.
+    consumption      : Manage consumption of Azure resources.
+    container        : (PREVIEW) Manage Azure Container Instances.
+    cosmosdb         : Manage Azure Cosmos DB database accounts.
+    disk             : Manage Azure Managed Disks.
+    dla              : (PREVIEW) Manage Data Lake Analytics accounts, jobs, and catalogs.
+    dls              : (PREVIEW) Manage Data Lake Store accounts and filesystems.
+    eventgrid        : Manage Azure Event Grid topics and subscriptions.
+    eventhubs        : Manage Azure Event Hubs namespaces, eventhubs, consumergroups and geo
+                       recovery configurations - Alias.
+    extension        : Manage and update CLI extensions.
+    feature          : Manage resource provider features.
+    feedback         : Loving or hating the CLI?  Let us know!
+    find             : Find Azure CLI commands.
+    functionapp      : Manage function apps.
+    group            : Manage resource groups and template deployments.
+    identity         : Managed Service Identities.
+    image            : Manage custom virtual machine images.
+    interactive      : Start interactive mode.
+    iot              : (PREVIEW) Manage Internet of Things (IoT) assets.
+    keyvault         : Safeguard and maintain control of keys, secrets, and certificates.
+    lab              : Manage Azure DevTest Labs.
+    lock             : Manage Azure locks.
+    login            : Log in to Azure.
+    logout           : Log out to remove access to Azure subscriptions.
+    managedapp       : Manage template solutions provided and maintained by Independent Software
+                       Vendors (ISVs).
+    monitor          : Manage the Azure Monitor Service.
+    mysql            : Manage Azure Database for MySQL servers.
+    network          : Manage Azure Network resources.
+    policy           : Manage resource policies.
+    postgres         : Manage Azure Database for PostgreSQL servers.
+    provider         : Manage resource providers.
+    redis            : Access to a secure, dedicated Redis cache for your Azure applications.
+    reservations     : Manage Azure Reservations.
+    resource         : Manage Azure resources.
+    role             : Manage user roles for access control with Azure Active Directory and service
+                       principals.
+    servicebus       : Manage Azure Service Bus namespaces, queues, topics, subscriptions, rules and
+                       geo-disaster recovery configuration alias.
+    sf               : Manage and administer Azure Service Fabric clusters.
+    snapshot         : Manage point-in-time copies of managed disks, native blobs, or other
+                       snapshots.
+    sql              : Manage Azure SQL Databases and Data Warehouses.
+    storage          : Manage Azure Cloud Storage resources.
+    tag              : Manage resource tags.
+    vm               : Provision Linux or Windows virtual machines.
+    vmss             : Manage groupings of virtual machines in an Azure Virtual Machine Scale Set
+                       (VMSS).
+    webapp           : Manage web apps.
+-bash-4.2$ exit
+logout
+[root@ovs-10 ~]# usermod -aG wheel admin_azure
+[root@ovs-10 ~]# su - admin_azure
+Last login: Fri Mar 23 13:29:28 PDT 2018 on pts/0
+-bash-4.2$ 
+-bash-4.2$ 
+-bash-4.2$ az vm create --resource-group TestRG1 --name master-1  --image RedHat:RHEL:7-RAW:7.4.2018010506 --size Standard_B2ms --generate-ssh-keys
+Please run 'az login' to setup account.
+-bash-4.2$ az login
+
+
 [root@haproxy openshift-ansible]# chmod 400 ~/.ssh/id_rsa_ovs_1
 
 
